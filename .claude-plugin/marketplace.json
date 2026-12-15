@@ -1,0 +1,12 @@
+{
+  "name": "video-craft-pro",
+  "description": "Hosted video direction skills and references from SaneDevs",
+  "owner": { "name": "SaneDevs" },
+  "plugins": [
+    {
+      "name": "video-craft-pro",
+      "source": "./plugins/video-craft-pro",
+      "description": "A hosted video-making library for Claude Code"
+    }
+  ]
+}

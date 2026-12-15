@@ -1,0 +1,16 @@
+{
+  "name": "video-craft-pro",
+  "version": "1.0.0",
+  "description": "A hosted video-making library for Claude Code",
+  "author": { "name": "SaneDevs" },
+  "privacyPolicyUrl": "https://shop.sanedevs.com/terms.html",
+  "userConfig": {
+    "license_key": {
+      "type": "string",
+      "title": "Whop licence key",
+      "description": "Paste the licence key from your Whop orders. Stored securely in Claude Code's credential store.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}
