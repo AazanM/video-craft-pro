@@ -1,11 +1,8 @@
 {
   "mcpServers": {
     "video-craft-pro": {
-      "type": "http",
       "url": "https://shop.sanedevs.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${user_config.license_key}"
-      }
+      "type": "http"
     }
   }
 }

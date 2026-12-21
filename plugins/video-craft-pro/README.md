@@ -1,7 +1,11 @@
 # Video Craft Pro
 
-Install in a Claude Code session with `/plugin install video-craft-pro --marketplace AazanM/video-craft-pro`.
+Use the hosted Video Craft Pro library to plan edits and look up references with an existing Whop membership.
 
-Video Craft Pro connects Claude Code to the SaneDevs hosted video-making library. Before video work, its router checks your account, lists available items, requests editing plans and reads relevant references. The plugin itself contains no library content.
+In Claude Code, enter `/plugin install video-craft-pro --marketplace AazanM/video-craft-pro`. Open `/mcp` and choose the plugin to authenticate. In Codex or Cursor, follow the [app setup guide](https://shop.sanedevs.com/pro#connect-agent) or add `https://shop.sanedevs.com/mcp` as a remote HTTP MCP server with OAuth.
 
-On first use, enter the licence key from your Whop orders in Claude Code's sensitive plugin configuration dialog. Claude Code stores that value in its credential store. Run `/video-craft-pro:setup` to check your connection or `/plugin configure video-craft-pro@video-craft-pro` to change the key. Access follows the membership status and tier attached to your Whop licence. See the [terms and data details](https://shop.sanedevs.com/terms.html).
+Choose **Continue with Whop** and sign in with the account you used for Video Craft Pro. If you previously configured a static authorization header, remove it before connecting.
+
+Try “Use Video Craft Pro to plan a 10-second reel at 30 fps with a question, demo and reveal.”
+
+Use generic beat labels. The server receives timing information and checks membership on each request. Keep private scripts, credentials and client data out of tool inputs. [Terms and privacy](https://shop.sanedevs.com/terms)

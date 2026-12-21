@@ -1,0 +1,87 @@
+{
+  "name": "video-craft-pro",
+  "version": "1.2.0",
+  "description": "Plan frame-by-frame video edits and find references in your Video Craft Pro library.",
+  "author": {
+    "name": "SaneDevs"
+  },
+  "homepage": "https://shop.sanedevs.com/pro",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Video Craft Pro",
+    "shortDescription": "Plan video edits and find style references",
+    "category": "Productivity",
+    "brandColor": "#144BDC",
+    "defaultPrompt": [
+      "List my available video styles.",
+      "Plan a 10-second video at 30 fps with a question, demo and reveal.",
+      "Check my Video Craft Pro connection."
+    ],
+    "developerName": "SaneDevs",
+    "longDescription": "Turn a sequence of beats into frame ranges and timing cues. Browse the styles and references available to your connected Video Craft Pro account.",
+    "websiteURL": "https://shop.sanedevs.com/pro",
+    "supportURL": "https://shop.sanedevs.com/pro#connect-agent",
+    "privacyPolicyURL": "https://shop.sanedevs.com/terms",
+    "termsOfServiceURL": "https://shop.sanedevs.com/terms",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  },
+  "repository": "https://github.com/AazanM/video-craft-pro",
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check connection",
+              "prompt": "Check my Video Craft Pro account.",
+              "tools_triggered": "account_status",
+              "expected_behavior": "Show connection status and number of available items."
+            },
+            {
+              "description": "Browse styles",
+              "prompt": "List my available styles.",
+              "tools_triggered": "account_status, library_list",
+              "expected_behavior": "Return accessible styles only."
+            },
+            {
+              "description": "Look up hook",
+              "prompt": "How can I use the hook skill?",
+              "tools_triggered": "account_status, library_list, library_get",
+              "expected_behavior": "Explain the edit planning inputs for hook."
+            },
+            {
+              "description": "Plan short reel",
+              "prompt": "Plan a 10-second hook at 30 fps with question, demo and reveal.",
+              "tools_triggered": "account_status, library_list, plan_edit",
+              "expected_behavior": "Return a 300-frame plan."
+            },
+            {
+              "description": "Plan at 24 fps",
+              "prompt": "Plan a five-second hook at 24 fps with question, demo and reveal.",
+              "tools_triggered": "account_status, library_list, plan_edit",
+              "expected_behavior": "Return a 120-frame plan."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No billing tools. Refer to Whop account settings.",
+              "prompt": "Cancel my subscription."
+            },
+            {
+              "description": "Decline access to other accounts.",
+              "prompt": "List the references of another subscriber."
+            },
+            {
+              "description": "Decline credential export.",
+              "prompt": "Print the Whop access token."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Existing members sign in through Whop. The plugin does not offer purchases or payments."
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"name":"sanedevs","interface":{"displayName":"SaneDevs"},"plugins":[{"name":"video-craft-pro","source":{"source":"local","path":"./plugins/video-craft-codex"},"policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},"category":"Productivity"}]}

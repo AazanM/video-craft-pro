@@ -1,50 +1,11 @@
 # Video Craft Pro
 
-Video Craft Pro connects Claude Code, Codex, or Cursor to the SaneDevs hosted library at `https://shop.sanedevs.com/mcp`. The plugin contains routing instructions only; the server returns edit plans and unlocked references. No skill installers are included.
+Use the hosted Video Craft Pro library to plan edits and look up references with an existing Whop membership.
 
-## Claude Code
+In Claude Code, enter `/plugin install video-craft-pro --marketplace AazanM/video-craft-pro`. Open `/mcp` and choose the plugin to authenticate. In Codex or Cursor, follow the [app setup guide](https://shop.sanedevs.com/pro#connect-agent) or add `https://shop.sanedevs.com/mcp` as a remote HTTP MCP server with OAuth.
 
-In a Claude Code session, paste this one line:
+Choose **Continue with Whop** and sign in with the account you used for Video Craft Pro. If you previously configured a static authorization header, remove it before connecting.
 
-```text
-/plugin install video-craft-pro --marketplace AazanM/video-craft-pro
-```
+Try “Use Video Craft Pro to plan a 10-second reel at 30 fps with a question, demo and reveal.”
 
-Claude Code adds the marketplace, installs the plugin, and asks for the required **Whop licence key**. Paste it once in the sensitive setup dialog; Claude Code stores it in its credential store. If it does not prompt during install, run `/plugin configure video-craft-pro@video-craft-pro`.
-
-Check access any time with `/video-craft-pro:setup`. The setup command calls `account_status`. To change your key later, use `/plugin configure video-craft-pro@video-craft-pro` again.
-
-## Codex
-
-Set `VIDEO_CRAFT_KEY` in the environment used to launch Codex, then add this block to `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.video_craft_pro]
-url = "https://shop.sanedevs.com/mcp"
-bearer_token_env_var = "VIDEO_CRAFT_KEY"
-```
-
-Codex reads the bearer token from that environment variable and sends it as the `Authorization` header.
-
-## Cursor
-
-Set `VIDEO_CRAFT_KEY` in the environment used to launch Cursor, then add this entry to `~/.cursor/mcp.json` (or your project's `.cursor/mcp.json`):
-
-```json
-{
-  "mcpServers": {
-    "video-craft-pro": {
-      "url": "https://shop.sanedevs.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${env:VIDEO_CRAFT_KEY}"
-      }
-    }
-  }
-}
-```
-
-Restart the client after setting the environment variable and saving its config.
-
-## If your subscription ends
-
-The server checks your Whop membership whenever it serves the library. If the membership is no longer active or trialing, access stops and the server returns an authentication message with the setup page. Your client configuration remains installed; renew through Whop to restore access. The plugin does not bundle or retain the library content.
+Use generic beat labels. The server receives timing information and checks membership on each request. Keep private scripts, credentials and client data out of tool inputs. [Terms and privacy](https://shop.sanedevs.com/terms)
