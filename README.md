@@ -1,6 +1,6 @@
 # Video Craft Pro
 
-Video Craft Pro connects Claude Code, Codex, or Cursor to the SaneDevs hosted library at `https://shop.sanedevs.com/mcp`. The plugin contains routing instructions only; all skills, styles, sounds, techniques, and direction references are fetched from the server for the active licence tier.
+Video Craft Pro connects Claude Code, Codex, or Cursor to the SaneDevs hosted library at `https://shop.sanedevs.com/mcp`. The plugin contains routing instructions only; the server returns edit plans and unlocked references. No skill installers are included.
 
 ## Claude Code
 
@@ -47,4 +47,4 @@ Restart the client after setting the environment variable and saving its config.
 
 ## If your subscription ends
 
-The server checks your Whop membership whenever it serves the library. If the membership is no longer active, trialing, or completed, access stops and the server returns an authentication message with the setup page. Your client configuration remains installed; renew through Whop to restore access. The plugin does not bundle or retain the library content.
+The server checks your Whop membership whenever it serves the library. If the membership is no longer active or trialing, access stops and the server returns an authentication message with the setup page. Your client configuration remains installed; renew through Whop to restore access. The plugin does not bundle or retain the library content.
