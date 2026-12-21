@@ -1,9 +1,20 @@
 {
   "name": "video-craft-pro",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Plan frame-by-frame video edits and find references in your Video Craft Pro library.",
   "author": {
     "name": "SaneDevs"
   },
-  "privacyPolicyUrl": "https://shop.sanedevs.com/terms.html"
+  "privacyPolicyUrl": "https://shop.sanedevs.com/terms",
+  "homepage": "https://shop.sanedevs.com/pro",
+  "supportUrl": "https://shop.sanedevs.com/pro#connect-agent",
+  "documentationUrl": "https://github.com/AazanM/video-craft-pro#readme",
+  "repository": "https://github.com/AazanM/video-craft-pro",
+  "termsOfServiceUrl": "https://shop.sanedevs.com/terms",
+  "keywords": [
+    "video editing",
+    "storyboard",
+    "frame timing",
+    "motion design"
+  ]
 }
