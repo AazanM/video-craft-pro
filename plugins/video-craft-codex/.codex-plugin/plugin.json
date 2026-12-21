@@ -1,6 +1,6 @@
 {
   "name": "video-craft-pro",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "Plan frame-by-frame video edits and find references in your Video Craft Pro library.",
   "author": {
     "name": "SaneDevs"
@@ -10,7 +10,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Video Craft Pro",
-    "shortDescription": "Plan video edits and find style references",
+    "shortDescription": "Plan edits and find styles",
     "category": "Productivity",
     "brandColor": "#144BDC",
     "defaultPrompt": [
@@ -25,7 +25,12 @@
     "privacyPolicyURL": "https://github.com/AazanM/video-craft-pro/blob/main/PRIVACY.md",
     "termsOfServiceURL": "https://shop.sanedevs.com/terms",
     "logo": "./assets/icon.png",
-    "composerIcon": "./assets/icon.png"
+    "composerIcon": "./assets/icon.png",
+    "capabilities": [
+      "Check account access",
+      "Browse video references",
+      "Plan video edits"
+    ]
   },
   "repository": "https://github.com/AazanM/video-craft-pro",
   "extensions": {
