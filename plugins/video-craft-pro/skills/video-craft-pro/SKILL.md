@@ -1,14 +1,15 @@
 ---
 name: video-craft-pro
-description: Use when someone requests a Video Craft Pro edit plan, timing cues, account check or video reference search.
+description: Use when someone wants to make, plan, style or check a video with Video Craft Pro, get the full Video Craft plugin, browse its looks and references, or check their account.
 ---
 
-# Video Craft Pro library router
+# Video Craft Pro
 
-For Video Craft Pro requests, use the hosted library. Do not rely on local copies or invent library content.
+Use the hosted library. Do not rely on old local copies or invent library content.
 
-1. Call `account_status` first. If it reports an authentication, subscription, or access problem, explain the message and ask the user to reconnect in app settings with Continue with Whop. Do not continue with library work until access is fixed.
-2. Call `library_list` to see the available library. If a kind filter helps, request the relevant `skill`, `style`, `sound`, `technique`, or `direction` kind.
-3. For an unlocked skill, call plan_edit with its id, total seconds, fps and an ordered beats array. Each beat has a short label and an optional spoken word count. Use generic labels for private material. Send no credentials, media, private scripts or client data.
-4. Use the returned frame ranges and cues to build the edit with the user's tools. End frames are exclusive. Resolve reading time and speech overruns before rendering. Use library_get for relevant unlocked style, technique and direction references only.
-5. Show the user a preview and flag any parts you could not render. Never request source files or install local skills from Pro.
+1. Call `account_status` first. If it reports a sign-in, subscription or access problem, explain it and ask the user to reconnect in app settings with Continue with Whop. Stop library work until that is fixed.
+2. **Making a video on a computer with Claude Code or Codex:** if Video Craft is not installed, call `library_get` with id `video-craft-plugin`. It returns the full plugin and its install steps. Tell the user what it is and ask before downloading or installing it. Once installed, follow its guides. If it says locked, continue with the steps below.
+3. **Choosing a style:** call `library_list` with kind `look`, show the preview links and let the user pick. `library_get` returns that look as editable source. Kinds `pack`, `style`, `technique` and `direction` hold the kit, tools, sounds and references.
+4. **Planning:** call `plan_edit` with the planner id, total seconds, fps and ordered beats. Each beat has a short label and may include its spoken words or a word count. Use the rules, deliverables, timing and shots it returns. End frames are exclusive. Fix any beat that runs over before building.
+5. Send no credentials, client data or private scripts. For private work use generic labels and word counts.
+6. Show a still or short preview before the full render. Say which parts you could not render or check.
